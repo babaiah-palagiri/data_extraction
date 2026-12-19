@@ -1,0 +1,23 @@
+# Shared, non-secret application settings (committed).
+# Secrets come from .env; machine-specific overrides go in config.local.yaml (ignored).
+
+app:
+  name: data_extraction
+  version: 0.1.0
+
+extraction:
+  input_format: csv
+  delimiter: ","
+  encoding: utf-8
+  required_columns: [id, name, email, amount]
+  skip_invalid_rows: true
+
+transform:
+  lowercase_emails: true
+  strip_whitespace: true
+  min_amount: 0
+
+output:
+  format: json
+  filename: extracted.json
+  indent: 2

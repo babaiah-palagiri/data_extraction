@@ -1,0 +1,103 @@
+# =====================================================================
+# .gitignore for the data_extraction project
+# Rule of thumb: commit SOURCE (code, config templates, docs, tests).
+# Ignore anything that is SECRET, GENERATED, LOCAL or LARGE.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# 1. Secrets & environment files  (NEVER commit these)
+# ---------------------------------------------------------------------
+.env
+.env.*
+# keep the template so others know which vars to set
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+credentials*.json
+service_account*.json
+
+# ---------------------------------------------------------------------
+# 2. Local / machine-specific config overrides
+# ---------------------------------------------------------------------
+config/*.local.yaml
+config/*.local.yml
+config/local_*.yaml
+
+# ---------------------------------------------------------------------
+# 3. Python bytecode & build artifacts
+# ---------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ---------------------------------------------------------------------
+# 4. Virtual environments
+# ---------------------------------------------------------------------
+venv/
+.venv/
+env/
+ENV/
+
+# ---------------------------------------------------------------------
+# 5. Test outputs & coverage  (regenerated on every run / in CI)
+# ---------------------------------------------------------------------
+test_results/*
+!test_results/.gitkeep
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+.tox/
+.nox/
+
+# ---------------------------------------------------------------------
+# 6. Data  (raw/processed data is large and may contain PII)
+#    Only the small sample data in data/sample/ is committed.
+# ---------------------------------------------------------------------
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.parquet
+*.feather
+*.h5
+*.db
+*.sqlite3
+
+# ---------------------------------------------------------------------
+# 7. Logs
+# ---------------------------------------------------------------------
+logs/*
+!logs/.gitkeep
+*.log
+
+# ---------------------------------------------------------------------
+# 8. Jupyter
+# ---------------------------------------------------------------------
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------
+# 9. IDE / editor files
+# ---------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------
+# 10. OS junk
+# ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
